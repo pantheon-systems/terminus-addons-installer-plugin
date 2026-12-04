@@ -49,6 +49,8 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
           log-public-key: false
+      - name: Remove leftover Multidevs
+        run: ./.bin/cleanup.sh
       - name: Set up environment
         run: ./.bin/setup.sh
       - name: Install plugin
@@ -95,6 +97,8 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
           log-public-key: false
+      - name: Remove leftover Multidevs
+        run: ./.bin/cleanup.sh
       - name: Set up environment
         run: ./.bin/setup.sh
       - name: Install plugin
